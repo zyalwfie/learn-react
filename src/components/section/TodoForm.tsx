@@ -3,6 +3,7 @@ import { Button } from '../ui/button';
 import {
 	Field,
 	FieldDescription,
+	FieldError,
 	FieldGroup,
 	FieldLabel,
 	FieldLegend,
@@ -17,20 +18,58 @@ type TodoFormProps = {
 	onAddTodo: (todo: Todo) => void;
 };
 
+type FieldErrorType = {
+	message?: string;
+};
+
+type TodoErrors = {
+	title?: FieldErrorType;
+	description?: FieldErrorType;
+};
+
 export function TodoForm({ onAddTodo }: TodoFormProps) {
 	const [title, setTitle] = useState('');
 	const [description, setDescription] = useState('');
+	const [errors, setErrors] = useState<TodoErrors>({});
+
+	function validate(): TodoErrors {
+		const newErrors: TodoErrors = {};
+
+		if (!title.trim()) {
+			newErrors.title = {
+				message: 'Title is required',
+			};
+		} else if (title.trim().length < 3) {
+			newErrors.title = {
+				message: 'Title must be at least 3 characters',
+			};
+		}
+
+		if (description && description.trim().length < 5) {
+			newErrors.description = {
+				message: 'Description must be at least 5 characters',
+			};
+		}
+
+		return newErrors;
+	}
 
 	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 
-		if (!title.trim()) return;
+		const validationErrors = validate();
+
+		if (Object.keys(validationErrors).length > 0) {
+			setErrors(validationErrors);
+			return;
+		}
 
 		onAddTodo({ title, description });
 		toast.success('Todo has been created.', { position: 'top-right' });
 
 		setTitle('');
 		setDescription('');
+		setErrors({});
 	}
 
 	return (
@@ -48,8 +87,20 @@ export function TodoForm({ onAddTodo }: TodoFormProps) {
 							<Input
 								placeholder='Title for todo'
 								value={title}
-								onChange={(e) => setTitle(e.target.value)}
+								onChange={(e) => {
+									setTitle(e.target.value);
+									if (errors.title) {
+										setErrors((prev) => ({
+											...prev,
+											title: undefined,
+										}));
+									}
+								}}
+								aria-invalid={!!errors.title}
 							/>
+							{errors.title && (
+								<FieldError errors={[errors.title]} />
+							)}
 						</Field>
 					</FieldSet>
 
@@ -60,11 +111,23 @@ export function TodoForm({ onAddTodo }: TodoFormProps) {
 								rows={4}
 								placeholder='Add description'
 								value={description}
-								onChange={(e) => setDescription(e.target.value)}
+								onChange={(e) => {
+									setDescription(e.target.value);
+									if (errors.description) {
+										setErrors((prev) => ({
+											...prev,
+											description: undefined,
+										}));
+									}
+								}}
+								aria-invalid={!!errors.description}
 							/>
 							<FieldDescription>
 								Short brief of todo
 							</FieldDescription>
+							{errors.description && (
+								<FieldError errors={[errors.description]} />
+							)}
 						</Field>
 					</FieldSet>
 
@@ -76,6 +139,7 @@ export function TodoForm({ onAddTodo }: TodoFormProps) {
 							onClick={() => {
 								setTitle('');
 								setDescription('');
+								setErrors({});
 							}}
 						>
 							Cancel

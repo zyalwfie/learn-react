@@ -1,440 +1,106 @@
-import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router';
-
-async function loadPreline() {
-	return import('preline/dist/index.js');
-}
+import { AspectRatio } from './components/ui/aspect-ratio';
+import { Badge } from './components/ui/badge';
+import {
+	Card,
+	CardDescription,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from './components/ui/card';
+import wafyImg from './assets/wafy.png';
+import { Button } from './components/ui/button';
+import { Facebook, Github, Instagram, Linkedin, Twitter } from 'lucide-react';
 
 function App() {
-	const location = useLocation();
-	const [qoute, setQoute] = useState('');
-	const [author, setAuthor] = useState('');
-	const [jobTitle, setJobTitle] = useState('');
-
-	async function getQoute() {
-		const res = await fetch('https://dummyjson.com/quotes/random');
-		const data = await res.json();
-		setQoute(data.quote);
-		setAuthor(data.author);
-	}
-
-	async function getJobTitle() {
-		const randNum = Math.floor(Math.random() * 100) + 1;
-		const res = await fetch(`https://dummyjson.com/users/${randNum}`);
-		const data = await res.json();
-		setJobTitle(data.company.title);
-	}
-
-  async function generateRandomData() {
-		await Promise.all([getQoute(), getJobTitle()]);
-  }
-
-	useEffect(() => {
-		const initPreline = async () => {
-			await loadPreline();
-
-			if (
-				window.HSStaticMethods &&
-				typeof window.HSStaticMethods.autoInit === 'function'
-			) {
-				window.HSStaticMethods.autoInit();
-			}
-		};
-
-		initPreline();
-		generateRandomData();
-	}, [location.pathname]);
-
 	return (
 		<>
-			{/* Testimonials */}
-			<div className='max-w-340 px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto'>
-				{/* Grid */}
-				<div className='md:grid md:grid-cols-2 md:gap-10 lg:gap-16 md:items-center'>
-					<div className='hidden md:block mb-24 md:mb-0 sm:px-6'>
-						<div className='relative'>
+			<section>
+				<Card className='bg-[#3895D3] relative mx-auto w-full max-w-xs pt-0 overflow-hidden text-white border-0'>
+					<div className='w-full h-full relative'>
+						<AspectRatio ratio={9 / 16}>
 							<img
-								className='rounded-xl'
-								src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=500&h=600&q=80'
-								alt='Avatar'
+								src={wafyImg}
+								alt='Profile picture'
+								className='w-full h-full object-cover'
 							/>
-
-							{/* SVG Element */}
-							<div className='absolute bottom-0 start-0 -z-1 translate-y-10 -translate-x-14'>
-								<svg
-									className='max-w-40 h-auto text-gray-400'
-									width='696'
-									height='653'
-									viewBox='0 0 696 653'
-									fill='none'
-									xmlns='http://www.w3.org/2000/svg'
-								>
-									<circle
-										cx='72.5'
-										cy='29.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='171.5'
-										cy='29.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='270.5'
-										cy='29.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='369.5'
-										cy='29.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='468.5'
-										cy='29.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='567.5'
-										cy='29.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='666.5'
-										cy='29.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='29.5'
-										cy='128.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='128.5'
-										cy='128.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='227.5'
-										cy='128.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='326.5'
-										cy='128.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='425.5'
-										cy='128.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='524.5'
-										cy='128.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='623.5'
-										cy='128.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='72.5'
-										cy='227.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='171.5'
-										cy='227.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='270.5'
-										cy='227.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='369.5'
-										cy='227.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='468.5'
-										cy='227.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='567.5'
-										cy='227.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='666.5'
-										cy='227.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='29.5'
-										cy='326.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='128.5'
-										cy='326.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='227.5'
-										cy='326.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='326.5'
-										cy='326.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='425.5'
-										cy='326.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='524.5'
-										cy='326.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='623.5'
-										cy='326.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='72.5'
-										cy='425.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='171.5'
-										cy='425.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='270.5'
-										cy='425.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='369.5'
-										cy='425.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='468.5'
-										cy='425.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='567.5'
-										cy='425.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='666.5'
-										cy='425.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='29.5'
-										cy='524.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='128.5'
-										cy='524.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='227.5'
-										cy='524.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='326.5'
-										cy='524.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='425.5'
-										cy='524.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='524.5'
-										cy='524.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='623.5'
-										cy='524.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='72.5'
-										cy='623.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='171.5'
-										cy='623.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='270.5'
-										cy='623.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='369.5'
-										cy='623.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='468.5'
-										cy='623.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='567.5'
-										cy='623.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-									<circle
-										cx='666.5'
-										cy='623.5'
-										r='29.5'
-										fill='currentColor'
-									/>
-								</svg>
-							</div>
-							{/* End SVG Element */}
+						</AspectRatio>
+						<div className='absolute top-4 left-4 flex items-center gap-px'>
+							<Button variant='ghost' className='rounded-full'>
+								<Facebook />
+							</Button>
+							<Button variant='ghost' className='rounded-full'>
+								<Instagram />
+							</Button>
+							<Button variant='ghost' className='rounded-full'>
+								<Twitter />
+							</Button>
+							<Button variant='ghost' className='rounded-full'>
+								<Linkedin />
+							</Button>
+							<Button variant='ghost' className='rounded-full'>
+								<Github />
+							</Button>
+						</div>
+						<div className='absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/40 to-transparent p-4'>
+							<h1 className='text-xl font-medium'>Ziyad Alwafie</h1>
+							<p className='text-sm'>Fullstack Web Developer</p>
 						</div>
 					</div>
-					{/* End Col */}
-
-					<div>
-						{/* Blockquote */}
-						<blockquote className='relative'>
+					<CardHeader>
+						<CardTitle className='leading-tight'>
+							My name is Wafy and I am a Developer.
+						</CardTitle>
+						<CardDescription className='text-white leading-tight'>
+							To say that I love software is an understatement, I
+							spend every waking hour building something FUN &
+							watching Tech Podcasts or attending Meetups &
+							Conferences.
+						</CardDescription>
+					</CardHeader>
+					<CardFooter className='flex gap-2 items-center'>
+						<Badge className='bg-[#136BB0]'>
 							<svg
-								className='absolute top-0 start-0 transform -translate-x-8 -translate-y-4 size-24 text-gray-200'
-								width='16'
-								height='16'
-								viewBox='0 0 16 16'
-								fill='none'
 								xmlns='http://www.w3.org/2000/svg'
-								aria-hidden='true'
+								viewBox='0 0 128 128'
 							>
 								<path
-									d='M7.39762 10.3C7.39762 11.0733 7.14888 11.7 6.6514 12.18C6.15392 12.6333 5.52552 12.86 4.76621 12.86C3.84979 12.86 3.09047 12.5533 2.48825 11.94C1.91222 11.3266 1.62421 10.4467 1.62421 9.29999C1.62421 8.07332 1.96459 6.87332 2.64535 5.69999C3.35231 4.49999 4.33418 3.55332 5.59098 2.85999L6.4943 4.25999C5.81354 4.73999 5.26369 5.27332 4.84476 5.85999C4.45201 6.44666 4.19017 7.12666 4.05926 7.89999C4.29491 7.79332 4.56983 7.73999 4.88403 7.73999C5.61716 7.73999 6.21938 7.97999 6.69067 8.45999C7.16197 8.93999 7.39762 9.55333 7.39762 10.3ZM14.6242 10.3C14.6242 11.0733 14.3755 11.7 13.878 12.18C13.3805 12.6333 12.7521 12.86 11.9928 12.86C11.0764 12.86 10.3171 12.5533 9.71484 11.94C9.13881 11.3266 8.85079 10.4467 8.85079 9.29999C8.85079 8.07332 9.19117 6.87332 9.87194 5.69999C10.5789 4.49999 11.5608 3.55332 12.8176 2.85999L13.7209 4.25999C13.0401 4.73999 12.4903 5.27332 12.0713 5.85999C11.6786 6.44666 11.4168 7.12666 11.2858 7.89999C11.5215 7.79332 11.7964 7.73999 12.1106 7.73999C12.8437 7.73999 13.446 7.97999 13.9173 8.45999C14.3886 8.93999 14.6242 9.55333 14.6242 10.3Z'
-									fill='currentColor'
+									fill='#F0DB4F'
+									d='M1.408 1.408h125.184v125.185H1.408z'
+								/>
+								<path
+									fill='#323330'
+									d='M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z'
 								/>
 							</svg>
-
-							<div className='relative z-10'>
-								<p className='text-xs font-semibold text-gray-500 uppercase mb-3'>
-									Qoutes
-								</p>
-
-								<p className='text-xl font-medium italic text-gray-800 md:text-2xl md:leading-normal xl:text-3xl xl:leading-normal'>
-									{qoute}
-								</p>
-							</div>
-
-							<footer className='mt-6'>
-								<div className='flex items-center'>
-									<div className='md:hidden shrink-0'>
-										<img
-											className='size-12 rounded-full'
-											src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=500&h=600&q=80'
-											alt='Avatar'
-										/>
-									</div>
-									<div className='ms-4 md:ms-0'>
-										<div className='text-base font-semibold text-gray-800'>
-											{author}
-										</div>
-										<div className='text-xs text-gray-500'>
-											{jobTitle}
-										</div>
-									</div>
-								</div>
-							</footer>
-
-							<div className='mt-8 lg:mt-14'>
-								<button
-									type='button'
-									onClick={generateRandomData}
-									className='py-3 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-gray-800 text-white hover:bg-gray-900 focus:outline-hidden focus:bg-gray-900 disabled:opacity-50 disabled:pointer-events-none'
-								>
-									Generate another random qoute
-								</button>
-							</div>
-						</blockquote>
-						{/* End Blockquote */}
-					</div>
-					{/* End Col */}
-				</div>
-				{/* End Grid */}
-			</div>
-			{/* End Testimonials */}
+							Javascript
+						</Badge>
+						<Badge className='bg-[#136BB0]'>
+							<svg
+								xmlns='http://www.w3.org/2000/svg'
+								viewBox='0 0 128 128'
+							>
+								<g fill='#61DAFB'>
+									<circle cx='64' cy='64' r='11.4' />
+									<path d='M107.3 45.2c-2.2-.8-4.5-1.6-6.9-2.3.6-2.4 1.1-4.8 1.5-7.1 2.1-13.2-.2-22.5-6.6-26.1-1.9-1.1-4-1.6-6.4-1.6-7 0-15.9 5.2-24.9 13.9-9-8.7-17.9-13.9-24.9-13.9-2.4 0-4.5.5-6.4 1.6-6.4 3.7-8.7 13-6.6 26.1.4 2.3.9 4.7 1.5 7.1-2.4.7-4.7 1.4-6.9 2.3C8.2 50 1.4 56.6 1.4 64s6.9 14 19.3 18.8c2.2.8 4.5 1.6 6.9 2.3-.6 2.4-1.1 4.8-1.5 7.1-2.1 13.2.2 22.5 6.6 26.1 1.9 1.1 4 1.6 6.4 1.6 7.1 0 16-5.2 24.9-13.9 9 8.7 17.9 13.9 24.9 13.9 2.4 0 4.5-.5 6.4-1.6 6.4-3.7 8.7-13 6.6-26.1-.4-2.3-.9-4.7-1.5-7.1 2.4-.7 4.7-1.4 6.9-2.3 12.5-4.8 19.3-11.4 19.3-18.8s-6.8-14-19.3-18.8zM92.5 14.7c4.1 2.4 5.5 9.8 3.8 20.3-.3 2.1-.8 4.3-1.4 6.6-5.2-1.2-10.7-2-16.5-2.5-3.4-4.8-6.9-9.1-10.4-13 7.4-7.3 14.9-12.3 21-12.3 1.3 0 2.5.3 3.5.9zM81.3 74c-1.8 3.2-3.9 6.4-6.1 9.6-3.7.3-7.4.4-11.2.4-3.9 0-7.6-.1-11.2-.4-2.2-3.2-4.2-6.4-6-9.6-1.9-3.3-3.7-6.7-5.3-10 1.6-3.3 3.4-6.7 5.3-10 1.8-3.2 3.9-6.4 6.1-9.6 3.7-.3 7.4-.4 11.2-.4 3.9 0 7.6.1 11.2.4 2.2 3.2 4.2 6.4 6 9.6 1.9 3.3 3.7 6.7 5.3 10-1.7 3.3-3.4 6.6-5.3 10zm8.3-3.3c1.5 3.5 2.7 6.9 3.8 10.3-3.4.8-7 1.4-10.8 1.9 1.2-1.9 2.5-3.9 3.6-6 1.2-2.1 2.3-4.2 3.4-6.2zM64 97.8c-2.4-2.6-4.7-5.4-6.9-8.3 2.3.1 4.6.2 6.9.2 2.3 0 4.6-.1 6.9-.2-2.2 2.9-4.5 5.7-6.9 8.3zm-18.6-15c-3.8-.5-7.4-1.1-10.8-1.9 1.1-3.3 2.3-6.8 3.8-10.3 1.1 2 2.2 4.1 3.4 6.1 1.2 2.2 2.4 4.1 3.6 6.1zm-7-25.5c-1.5-3.5-2.7-6.9-3.8-10.3 3.4-.8 7-1.4 10.8-1.9-1.2 1.9-2.5 3.9-3.6 6-1.2 2.1-2.3 4.2-3.4 6.2zM64 30.2c2.4 2.6 4.7 5.4 6.9 8.3-2.3-.1-4.6-.2-6.9-.2-2.3 0-4.6.1-6.9.2 2.2-2.9 4.5-5.7 6.9-8.3zm22.2 21l-3.6-6c3.8.5 7.4 1.1 10.8 1.9-1.1 3.3-2.3 6.8-3.8 10.3-1.1-2.1-2.2-4.2-3.4-6.2zM31.7 35c-1.7-10.5-.3-17.9 3.8-20.3 1-.6 2.2-.9 3.5-.9 6 0 13.5 4.9 21 12.3-3.5 3.8-7 8.2-10.4 13-5.8.5-11.3 1.4-16.5 2.5-.6-2.3-1-4.5-1.4-6.6zM7 64c0-4.7 5.7-9.7 15.7-13.4 2-.8 4.2-1.5 6.4-2.1 1.6 5 3.6 10.3 6 15.6-2.4 5.3-4.5 10.5-6 15.5C15.3 75.6 7 69.6 7 64zm28.5 49.3c-4.1-2.4-5.5-9.8-3.8-20.3.3-2.1.8-4.3 1.4-6.6 5.2 1.2 10.7 2 16.5 2.5 3.4 4.8 6.9 9.1 10.4 13-7.4 7.3-14.9 12.3-21 12.3-1.3 0-2.5-.3-3.5-.9zM96.3 93c1.7 10.5.3 17.9-3.8 20.3-1 .6-2.2.9-3.5.9-6 0-13.5-4.9-21-12.3 3.5-3.8 7-8.2 10.4-13 5.8-.5 11.3-1.4 16.5-2.5.6 2.3 1 4.5 1.4 6.6zm9-15.6c-2 .8-4.2 1.5-6.4 2.1-1.6-5-3.6-10.3-6-15.6 2.4-5.3 4.5-10.5 6-15.5 13.8 4 22.1 10 22.1 15.6 0 4.7-5.8 9.7-15.7 13.4z' />
+								</g>
+							</svg>
+							React
+						</Badge>
+						<Badge className='bg-[#136BB0]'>
+							<svg
+								xmlns='http://www.w3.org/2000/svg'
+								viewBox='0 0 128 128'
+							>
+								<path
+									fill='#83CD29'
+									d='M112.771 30.334L68.674 4.729c-2.781-1.584-6.402-1.584-9.205 0L14.901 30.334C12.031 31.985 10 35.088 10 38.407v51.142c0 3.319 2.084 6.423 4.954 8.083l11.775 6.688c5.628 2.772 7.617 2.772 10.178 2.772 8.333 0 13.093-5.039 13.093-13.828v-50.49c0-.713-.371-1.774-1.071-1.774h-5.623C42.594 41 41 42.061 41 42.773v50.49c0 3.896-3.524 7.773-10.11 4.48L18.723 90.73c-.424-.23-.723-.693-.723-1.181V38.407c0-.482.555-.966.982-1.213l44.424-25.561c.415-.235 1.025-.235 1.439 0l43.882 25.555c.42.253.272.722.272 1.219v51.142c0 .488.183.963-.232 1.198l-44.086 25.576c-.378.227-.847.227-1.261 0l-11.307-6.749c-.341-.198-.746-.269-1.073-.086-3.146 1.783-3.726 2.02-6.677 3.043-.726.253-1.797.692.41 1.929l14.798 8.754a9.294 9.294 0 004.647 1.246c1.642 0 3.25-.426 4.667-1.246l43.885-25.582c2.87-1.672 4.23-4.764 4.23-8.083V38.407c0-3.319-1.36-6.414-4.229-8.073zM77.91 81.445c-11.726 0-14.309-3.235-15.17-9.066-.1-.628-.633-1.379-1.272-1.379h-5.731c-.709 0-1.279.86-1.279 1.566 0 7.466 4.059 16.512 23.453 16.512 14.039 0 22.088-5.455 22.088-15.109 0-9.572-6.467-12.084-20.082-13.886-13.762-1.819-15.16-2.738-15.16-5.962 0-2.658 1.184-6.203 11.374-6.203 9.105 0 12.461 1.954 13.842 8.091.118.577.645.991 1.24.991h5.754c.354 0 .692-.143.94-.396.24-.272.367-.613.335-.979-.891-10.568-7.912-15.493-22.112-15.493-12.631 0-20.166 5.334-20.166 14.275 0 9.698 7.497 12.378 19.622 13.577 14.505 1.422 15.633 3.542 15.633 6.395 0 4.955-3.978 7.066-13.309 7.066z'
+								/>
+							</svg>
+							Node.js
+						</Badge>
+					</CardFooter>
+				</Card>
+			</section>
 		</>
 	);
 }

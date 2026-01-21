@@ -9,9 +9,28 @@ import {
 } from './components/ui/card';
 import wafyImg from './assets/wafy.png';
 import { Button } from './components/ui/button';
-import { Facebook, Github, Instagram, Linkedin, Twitter } from 'lucide-react';
+import { Facebook, Github, Instagram, Linkedin } from 'lucide-react';
 
 function App() {
+	const socials = [
+		{
+			link: 'https://www.instagram.com/wwfyy_/',
+			icon: Instagram,
+		},
+		{
+			link: 'https://www.facebook.com/zyalwfie/',
+			icon: Facebook,
+		},
+		{
+			link: 'https://www.linkedin.com/in/ziyat-al-wafi-798373258/',
+			icon: Linkedin,
+		},
+		{
+			link: 'https://github.com/zyalwfie',
+			icon: Github,
+		},
+	];
+
 	return (
 		<>
 			<section>
@@ -25,24 +44,31 @@ function App() {
 							/>
 						</AspectRatio>
 						<div className='absolute top-4 left-4 flex items-center gap-px'>
-							<Button variant='ghost' className='rounded-full'>
-								<Facebook />
-							</Button>
-							<Button variant='ghost' className='rounded-full'>
-								<Instagram />
-							</Button>
-							<Button variant='ghost' className='rounded-full'>
-								<Twitter />
-							</Button>
-							<Button variant='ghost' className='rounded-full'>
-								<Linkedin />
-							</Button>
-							<Button variant='ghost' className='rounded-full'>
-								<Github />
-							</Button>
+							{socials.map((social) => {
+								const Icon = social.icon;
+
+								return (
+									<Button
+										key={social.link}
+										variant='ghost'
+										className='rounded-full'
+										asChild
+									>
+										<a
+											href={social.link}
+											target='_blank'
+											rel='noreferrer'
+										>
+											<Icon />
+										</a>
+									</Button>
+								);
+							})}
 						</div>
 						<div className='absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/40 to-transparent p-4'>
-							<h1 className='text-xl font-medium'>Ziyad Alwafie</h1>
+							<h1 className='text-xl font-medium'>
+								Ziyad Alwafie
+							</h1>
 							<p className='text-sm'>Fullstack Web Developer</p>
 						</div>
 					</div>

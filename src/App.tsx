@@ -13,6 +13,9 @@ export type Todo = {
 function App() {
 	const [todos, setTodos] = useState<Todo[]>([]);
 
+	const totalTodos = todos.length;
+	const doneTodosTotal = todos.filter((todo) => todo.isDone).length;
+
 	function addTodo(todo: Todo) {
 		setTodos((prev) => [...prev, todo]);
 	}
@@ -33,7 +36,7 @@ function App() {
 	return (
 		<>
 			<Toaster />
-			<TodoForm onAddTodo={addTodo} />
+			<TodoForm onAddTodo={addTodo} doneTodosTotal={doneTodosTotal} totalTodos={totalTodos} />
 			<TodoList todos={todos} onDelete={deleteTodo} onToggle={markTodo} />
 		</>
 	);

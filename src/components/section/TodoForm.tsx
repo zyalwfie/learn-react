@@ -13,9 +13,12 @@ import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import type { Todo } from '../../App';
 import { toast } from 'sonner';
+import ShinyText from '../ui/shiny-text';
 
 type TodoFormProps = {
 	onAddTodo: (todo: Todo) => void;
+	doneTodosTotal: number;
+	totalTodos: number;
 };
 
 type FieldErrorType = {
@@ -27,7 +30,11 @@ type TodoErrors = {
 	description?: FieldErrorType;
 };
 
-export function TodoForm({ onAddTodo }: TodoFormProps) {
+export function TodoForm({
+	onAddTodo,
+	doneTodosTotal,
+	totalTodos,
+}: TodoFormProps) {
 	const [title, setTitle] = useState('');
 	const [description, setDescription] = useState('');
 	const isDone = false;
@@ -81,6 +88,22 @@ export function TodoForm({ onAddTodo }: TodoFormProps) {
 						<FieldLegend>Todo App</FieldLegend>
 						<FieldDescription>
 							Add some todos and manage todos.
+						</FieldDescription>
+						<FieldDescription>
+							{totalTodos > 0 && (
+								<ShinyText
+									text={`You have checked todo ${doneTodosTotal} of ${totalTodos} todos`}
+									speed={3}
+									delay={1}
+									color='#000'
+									shineColor='#ffffff'
+									spread={120}
+									direction='left'
+									yoyo={false}
+									pauseOnHover={false}
+									disabled={false}
+								/>
+							)}
 						</FieldDescription>
 
 						<Field>

@@ -5,27 +5,36 @@ import { Toaster } from './components/ui/sonner';
 import { toast } from 'sonner';
 
 export type Todo = {
-	title: String,
-	description : String,
-}
+	title: String;
+	description: String;
+	isDone?: Boolean;
+};
 
 function App() {
 	const [todos, setTodos] = useState<Todo[]>([]);
-	
+
 	function addTodo(todo: Todo) {
 		setTodos((prev) => [...prev, todo]);
 	}
 
 	function deleteTodo(index: number) {
 		setTodos((prev) => prev.filter((_, i) => i !== index));
-		toast.success('Todo has been deleted.', {position: 'top-right'})
+		toast.success('Todo has been deleted.', { position: 'top-right' });
 	}
-	
+
+	function markTodo(index: number) {
+		setTodos((prevTodos) =>
+			prevTodos.map((todo, i) =>
+				i === index ? { ...todo, isDone: !todo.isDone } : todo,
+			),
+		);
+	}
+
 	return (
 		<>
 			<Toaster />
 			<TodoForm onAddTodo={addTodo} />
-			<TodoList todos={todos} onDelete={deleteTodo} />
+			<TodoList todos={todos} onDelete={deleteTodo} onToggle={markTodo} />
 		</>
 	);
 }

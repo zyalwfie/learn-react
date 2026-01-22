@@ -30,6 +30,7 @@ type TodoErrors = {
 export function TodoForm({ onAddTodo }: TodoFormProps) {
 	const [title, setTitle] = useState('');
 	const [description, setDescription] = useState('');
+	const isDone = false;
 	const [errors, setErrors] = useState<TodoErrors>({});
 
 	function validate(): TodoErrors {
@@ -64,7 +65,7 @@ export function TodoForm({ onAddTodo }: TodoFormProps) {
 			return;
 		}
 
-		onAddTodo({ title, description });
+		onAddTodo({ title, description, isDone });
 		toast.success('Todo has been created.', { position: 'top-right' });
 
 		setTitle('');

@@ -34,17 +34,38 @@ function App() {
 		},
 	];
 
-	const [peoples, setPeople] = useState<PeopleType[]>(initialPeople);
+	const [peoples, setPeoples] = useState<PeopleType[]>(initialPeople);
 
 	function onAddPeople(peoples: PeopleType) {
-		setPeople((prev) => [...prev, peoples]);
+		setPeoples((prev) => [...prev, peoples]);
+	}
+
+	function onSplitBill(amount: number, selectedPeople: PeopleType) {
+		setPeoples(
+			peoples.map((people) => {
+				if (people.id === selectedPeople.id) {
+					return {
+						...people,
+						balance: selectedPeople.balance
+							? selectedPeople.balance + amount
+							: 0,
+					};
+				}
+
+				return people;
+			}),
+		);
 	}
 
 	return (
 		<>
 			<section className='flex items-center justify-center gap-8 min-h-screen'>
 				<div className='flex flex-col gap-6 min-w-md'>
-					<PeopleList peoples={peoples} onAddPeople={onAddPeople} />
+					<PeopleList
+						peoples={peoples}
+						onAddPeople={onAddPeople}
+						onSplitBill={onSplitBill}
+					/>
 				</div>
 			</section>
 		</>

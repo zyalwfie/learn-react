@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react';
+import { Plus, Youtube } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar';
 import { Button } from '../components/ui/button';
 import {
@@ -50,6 +50,7 @@ export type PeopleType = {
 export type PeopleList = {
 	peoples: PeopleType[];
 	onAddPeople: (people: PeopleType) => void;
+	onSplitBill: (amount: number, selectedPeople: PeopleType) => void;
 };
 
 type ErrorFieldType = {
@@ -60,14 +61,20 @@ type PeopleErrors = {
 	name?: ErrorFieldType;
 };
 
-function PeopleList({ peoples, onAddPeople }: PeopleList) {
+function PeopleList({ peoples, onAddPeople, onSplitBill }: PeopleList) {
 	const wait = () => new Promise((resolve) => setTimeout(resolve, 100));
 
-	const [open, setOpen] = useState(false);
+	const [showAddFriend, setShowAddFriend] = useState(false);
+	const [showSplitBill, setShowSplitBill] = useState(false);
 	const [name, setName] = useState('');
+	const [selectedPeople, setSelectedPeople] = useState<PeopleType>();
 	const [errors, setErrors] = useState<PeopleErrors>({});
+	const [totalBill, setTotalBill] = useState<number>(0);
+	const [myBill, setMyBill] = useState<number>(0);
+	const [whoIsPay, setWhoIsPay] = useState('me');
 
 	const avatar = 'https://i.pravatar.cc/50?u=';
+	const partnerBill = totalBill ? totalBill - myBill : 0;
 
 	function validate(): PeopleErrors {
 		const newErrors: PeopleErrors = {};
@@ -99,11 +106,11 @@ function PeopleList({ peoples, onAddPeople }: PeopleList) {
 	}
 
 	function splitFullName(fullName: string) {
-		const trimmed = fullName.trim().replace(/\s+/g, ' ');
-		const parts = trimmed.split(' ');
+		const trimmed = fullName?.trim().replace(/\s+/g, ' ');
+		const parts = trimmed?.split(' ');
 
 		const firstName = parts[0] || '';
-		const lastName = parts.length > 1 ? parts.slice(1).join(' ') : '';
+		const lastName = parts.length > 1 ? parts?.slice(1).join(' ') : '';
 
 		return {
 			firstName,
@@ -144,7 +151,7 @@ function PeopleList({ peoples, onAddPeople }: PeopleList) {
 		return getInitials(firstName, lastName);
 	}
 
-	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+	function handlePeopleSubmit(event: React.FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 
 		const validationErrors = validate();
@@ -153,7 +160,7 @@ function PeopleList({ peoples, onAddPeople }: PeopleList) {
 			return;
 		}
 
-		wait().then(() => setOpen(false));
+		wait().then(() => setShowAddFriend(false));
 
 		const id = generateRandomId();
 
@@ -170,13 +177,30 @@ function PeopleList({ peoples, onAddPeople }: PeopleList) {
 		setName('');
 	}
 
+	function handleSplitBillSubmit(event: React.FormEvent<HTMLFormElement>) {
+		wait().then(() => setShowSplitBill(false));
+		event.preventDefault();
+
+		onSplitBill(
+			whoIsPay === 'me' ? partnerBill : -myBill,
+			selectedPeople
+				? selectedPeople
+				: {
+						id: '',
+						avatar: '',
+						name: '',
+						balance: 0,
+						initialLetter: '',
+					},
+		);
+	}
+
 	return (
 		<>
 			<ScrollArea className='h-84 p-4 border rounded-md'>
 				<div className='flex flex-col space-y-4'>
 					{peoples.map((people) => {
 						const balance = people.balance ?? 0;
-						const splitName = splitFullName(people.name);
 						return (
 							<Item variant='outline' key={people.id}>
 								<ItemMedia>
@@ -218,108 +242,32 @@ function PeopleList({ peoples, onAddPeople }: PeopleList) {
 									)}
 								</ItemContent>
 								<ItemActions>
-									<Dialog>
-										<DialogTrigger asChild>
-											<Button
-												size='icon-sm'
-												variant='outline'
-												className='rounded-full'
-												aria-label='Invite'
-											>
-												<Plus />
-											</Button>
-										</DialogTrigger>
-										<DialogContent className='sm:max-w-md'>
-											<DialogHeader>
-												<DialogTitle>
-													Chipping in with{' '}
-													{people.name}
-												</DialogTitle>
-												<DialogDescription>
-													Bill with your friend on
-													people list.
-												</DialogDescription>
-											</DialogHeader>
-											<FieldSet className='w-full'>
-												<FieldGroup className='gap-4'>
-													<Field className='gap-2'>
-														<FieldLabel htmlFor='total-bill'>
-															Total bill
-														</FieldLabel>
-														<Input
-															id='total-bill'
-															type='number'
-															placeholder='How much amount of total bill'
-														/>
-													</Field>
-													<Field className='gap-2'>
-														<FieldLabel htmlFor='my-bill'>
-															Your bill
-														</FieldLabel>
-														<Input
-															id='my-bill'
-															type='number'
-															placeholder='How much your payment'
-														/>
-													</Field>
-													<Field className='gap-2'>
-														<FieldLabel htmlFor='partner-bill'>
-															{people.name} bill
-														</FieldLabel>
-														<Input
-															id='partner-bill'
-															type='number'
-															placeholder='How much partner payment'
-														/>
-													</Field>
-													<Field className='gap-2'>
-														<FieldLabel>
-															Select people
-														</FieldLabel>
-														<Select>
-															<SelectTrigger className='w-full'>
-																<SelectValue placeholder='Select a people' />
-															</SelectTrigger>
-															<SelectContent>
-																<SelectGroup>
-																	<SelectLabel>
-																		Select
-																		people
-																	</SelectLabel>
-																	<SelectItem value='me'>
-																		Me
-																	</SelectItem>
-																	<SelectItem
-																		value={
-																			splitName.firstName
-																		}
-																	>
-																		{
-																			people.name
-																		}
-																	</SelectItem>
-																</SelectGroup>
-															</SelectContent>
-														</Select>
-													</Field>
-												</FieldGroup>
-											</FieldSet>
-											<DialogFooter className='sm:justify-start'>
-												<DialogClose asChild>
-													<Button type='button'>
-														Close
-													</Button>
-												</DialogClose>
-											</DialogFooter>
-										</DialogContent>
-									</Dialog>
+									<Button
+										size='icon-sm'
+										variant='outline'
+										className='rounded-full'
+										aria-label='Split bill'
+										onClick={() => {
+											setSelectedPeople({
+												id: people.id,
+												initialLetter:
+													people.initialLetter,
+												name: people.name,
+												avatar: people.avatar,
+												balance: people.balance,
+											});
+											setShowSplitBill(true);
+										}}
+									>
+										<Plus />
+									</Button>
 								</ItemActions>
 							</Item>
 						);
 					})}
 				</div>
 			</ScrollArea>
-			<Dialog open={open} onOpenChange={setOpen}>
+			<Dialog open={showAddFriend} onOpenChange={setShowAddFriend}>
 				<DialogTrigger asChild>
 					<Button variant='outline'>Add people</Button>
 				</DialogTrigger>
@@ -330,7 +278,7 @@ function PeopleList({ peoples, onAddPeople }: PeopleList) {
 							Anyone in this list be able for split bill.
 						</DialogDescription>
 					</DialogHeader>
-					<form onSubmit={handleSubmit}>
+					<form onSubmit={handlePeopleSubmit}>
 						<FieldSet className='w-full'>
 							<FieldGroup className='gap-4'>
 								<Field className='gap-2'>
@@ -376,6 +324,102 @@ function PeopleList({ peoples, onAddPeople }: PeopleList) {
 								</Button>
 							</DialogClose>
 							<Button type='submit'>Add people</Button>
+						</DialogFooter>
+					</form>
+				</DialogContent>
+			</Dialog>
+			<Dialog open={showSplitBill} onOpenChange={setShowSplitBill}>
+				<DialogContent className='sm:max-w-md'>
+					<DialogHeader>
+						<DialogTitle>Chipping in with</DialogTitle>
+						<DialogDescription>
+							Bill with your friend on people list.
+						</DialogDescription>
+					</DialogHeader>
+					<form onSubmit={handleSplitBillSubmit}>
+						<FieldSet className='w-full'>
+							<FieldGroup className='gap-4'>
+								<Field className='gap-2'>
+									<FieldLabel htmlFor='total-bill'>
+										Total bill
+									</FieldLabel>
+									<Input
+										id='total-bill'
+										type='number'
+										placeholder='How much amount of total bill'
+										value={totalBill}
+										onChange={(e) =>
+											setTotalBill(Number(e.target.value))
+										}
+									/>
+								</Field>
+								<Field className='gap-2'>
+									<FieldLabel htmlFor='my-bill'>
+										Your bill
+									</FieldLabel>
+									<Input
+										id='my-bill'
+										type='number'
+										placeholder='How much your payment'
+										value={myBill}
+										onChange={(e) =>
+											setMyBill(Number(e.target.value))
+										}
+									/>
+								</Field>
+								<Field className='gap-2'>
+									<FieldLabel htmlFor='partner-bill'>
+										{selectedPeople?.name} bill
+									</FieldLabel>
+									<Input
+										id='partner-bill'
+										type='number'
+										placeholder='How much partner payment'
+										readOnly
+										value={partnerBill}
+									/>
+								</Field>
+								<Field className='gap-2'>
+									<FieldLabel>Select people</FieldLabel>
+									<Select
+										value={whoIsPay}
+										onValueChange={setWhoIsPay}
+									>
+										<SelectTrigger className='w-full'>
+											<SelectValue placeholder='Select a people' />
+										</SelectTrigger>
+										<SelectContent>
+											<SelectGroup>
+												<SelectLabel>
+													Select people
+												</SelectLabel>
+												<SelectItem value='me'>
+													Me
+												</SelectItem>
+												{selectedPeople?.name && (
+													<SelectItem
+														value={
+															splitFullName(
+																selectedPeople.name,
+															).firstName
+														}
+													>
+														{selectedPeople.name}
+													</SelectItem>
+												)}
+											</SelectGroup>
+										</SelectContent>
+									</Select>
+								</Field>
+							</FieldGroup>
+						</FieldSet>
+						<DialogFooter className='sm:justify-start mt-4'>
+							<DialogClose asChild>
+								<Button type='button' variant={'outline'}>
+									Close
+								</Button>
+							</DialogClose>
+							<Button type='submit'>Submit</Button>
 						</DialogFooter>
 					</form>
 				</DialogContent>
